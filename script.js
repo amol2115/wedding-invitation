@@ -1,6 +1,42 @@
 (() => {
   const $ = s => document.querySelector(s), intro = $('#intro'), body = document.body;
 
+  
+/* ---------- Keep screen awake during invitation ---------- */
+
+let wakeLock = null;
+
+async function requestWakeLock() {
+  try {
+    if ('wakeLock' in navigator) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      console.log('Screen Wake Lock activated');
+
+      wakeLock.addEventListener('release', () => {
+        console.log('Screen Wake Lock released');
+        wakeLock = null;
+      });
+    }
+  } catch (error) {
+    console.log('Wake Lock unavailable:', error);
+  }
+}
+
+async function releaseWakeLock() {
+  if (wakeLock) {
+    await wakeLock.release();
+    wakeLock = null;
+  }
+}
+
+// Reacquire wake lock when the user returns to the page
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState === 'visible') {
+    await requestWakeLock();
+  }
+});
+
+
   /* ---------- Intro timeline (one pausable clock drives every scene) ---------- */
   const STEPS = [[0, 's1'], [5000, 's2'], [7500, 's3'], [10500, 's4'], [14500, 's5'], [18200, 'end']];
   const CLS = ['done', 'end', 'paused', 'rp', 's1', 's2', 's3', 's4', 's5'];
@@ -45,6 +81,7 @@
     else close();
   }
   function play() {
+    requestWakeLock();
     clearTimeout(endT); cancelAnimationFrame(raf);
     intro.classList.remove(...CLS); void intro.offsetWidth;
     body.classList.add('lock'); window.scrollTo(0, 0);
@@ -98,7 +135,7 @@ function startInviteAutoScroll() {
         block: 'start'
       });
     }
-  }, 12000);
+  }, 10000);
 }
 
 // Start the timer after the introduction finishes
@@ -144,7 +181,10 @@ playMusic.addEventListener('click', async () => {
   want = true;
   label();
 
-  // Start the existing introduction animation
+  // Hide music prompt immediately
+  hideMusicPrompt();
+
+  // Start introduction animation
   if (!active) {
     play();
   }
@@ -156,6 +196,7 @@ playMusic.addEventListener('click', async () => {
     console.log('Music playback was blocked:', error);
   }
 });
+
 const GEST = ['pointerup', 'touchend', 'click', 'keydown'];
 const start = () => au.play().catch(() => {});
 const label = () => { mb.setAttribute('aria-pressed', want); mb.setAttribute('aria-label', want ? 'Turn music off' : 'Turn music on'); };

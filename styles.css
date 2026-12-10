@@ -21,6 +21,14 @@ body:not(.lock) .bar{display:flex}
 #intro.rp{animation:fadeIn .9s ease}
 #intro.end{animation:fadeOut 1.4s ease forwards}
 #intro.done{display:none}
+
+/* Hide invitation content until introduction finishes */
+body.lock main,
+body.lock .bar {
+  visibility: hidden;
+}
+
+
 #intro.paused *{animation-play-state:paused!important}
 .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(182,154,99,.3),transparent 62%);animation:pulse 6s ease-in-out infinite}
 .parts{position:absolute;inset:0;opacity:0}
