@@ -268,7 +268,7 @@ main section{position:relative;min-height:100svh;display:flex;flex-direction:col
   }
 
   50% {
-    transform: scale(1.008);
+    transform: scale(1.035);
     box-shadow:
       0 0 7px rgba(182,154,99,.22),
       0 0 12px rgba(182,154,99,.12);
