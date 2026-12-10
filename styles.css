@@ -112,3 +112,173 @@ main section{position:relative;min-height:100svh;display:flex;flex-direction:col
 .rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.glow,.fw,.shim,.parts i,.dn{animation:none!important}html{scroll-behavior:auto}}
+
+
+/* ---------- Music activation prompt ---------- */
+
+.music-prompt {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding-bottom: 3rem;
+  pointer-events: none;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+.music-prompt.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.prompt-feather {
+  width: clamp(85px, 24vw, 125px);
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(73,59,49,.15));
+  animation: featherFloat 3s ease-in-out infinite;
+}
+
+.play-circle {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gd);
+  outline: 1px solid rgba(182,154,99,.25);
+  outline-offset: 6px;
+  background: var(--cr);
+  color: var(--pk);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-family: var(--sans);
+  box-shadow: 0 8px 28px rgba(73,59,49,.13);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: playPulse 2.2s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.play-circle span {
+  font-size: .75rem;
+  letter-spacing: .12em;
+  color: var(--tp);
+}
+
+.play-circle strong {
+  font-family: var(--serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--br);
+}
+
+.play-circle svg {
+  margin-top: 5px;
+  color: var(--gd);
+}
+
+.play-circle:active {
+  transform: scale(.94);
+  animation: none;
+}
+
+@keyframes playPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 28px rgba(73,59,49,.13);
+  }
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 12px 35px rgba(73,59,49,.2);
+  }
+}
+
+@keyframes featherFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .play-circle,
+  .prompt-feather {
+    animation: none;
+  }
+}
+
+
+
+
+/* Peacock feather movement in music activation prompt */
+.music-prompt img {
+  display: block;
+  transform-origin: 50% 85%;
+  animation: musicFeatherFloat 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes musicFeatherFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(3deg);
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .music-prompt img {
+    animation: none;
+  }
+}
+
+
+
+
+/* ---------- Subtle Google Maps button highlight ---------- */
+
+.ven .btnx.pri {
+  animation: mapButtonGlow 3s ease-in-out infinite;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+@keyframes mapButtonGlow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 3px rgba(182,154,99,.08);
+  }
+
+  50% {
+    transform: scale(1.008);
+    box-shadow:
+      0 0 7px rgba(182,154,99,.22),
+      0 0 12px rgba(182,154,99,.12);
+  }
+}
+
+.ven .btnx.pri:hover {
+  transform: scale(1.015);
+  box-shadow: 0 0 12px rgba(182,154,99,.3);
+}
+
+.ven .btnx.pri:active {
+  transform: scale(.995);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .ven .btnx.pri {
+    animation: none;
+  }
+}
